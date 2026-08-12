@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF7F2;
+  --color-beige: #F2EAD9;
+  --color-rose: #E8C4B8;
+  --color-rose-dark: #C9897A;
+  --color-gold: #C9A96E;
+  --color-gold-light: #E8D5A3;
+  --color-sage: #8FAF8F;
+  --color-sage-light: #C5D5C5;
+  --color-ivory: #FFFDF8;
+  --color-charcoal: #3D3530;
+  --color-muted: #8B7D74;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --font-script: 'Great Vibes', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #FAF7F2;
+  color: #3D3530;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9A96E;
+  border-radius: 3px;
+}
+
+/* ─── Typography helpers (Fixing font clipping) ─── */
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+  line-height: 1.4 !important;
+  /* අකුරු උඩින්/යටින් කැපීම වළක්වයි */
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+  overflow: visible !important;
+}
+
+.font-sans {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ─── Utilities ─── */
+.gold-gradient {
+  background: linear-gradient(135deg, #C9A96E 0%, #E8D5A3 50%, #C9A96E 100%);
+}
+
+.rose-gradient {
+  background: linear-gradient(135deg, #E8C4B8 0%, #F5DDD6 50%, #E8C4B8 100%);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  margin: 0 auto;
+  max-width: 300px;
+}
+
+/* ─── Envelope overlay ─── */
+.envelope-seal {
+  background: radial-gradient(circle, #C9A96E 0%, #9A7540 60%, #7A5C30 100%);
+  box-shadow: 0 0 0 3px #E8D5A3, 0 0 0 6px #C9A96E, 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* ─── Audio button ─── */
+.audio-btn {
+  backdrop-filter: blur(12px);
+  background: rgba(250, 247, 242, 0.85);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  transition: all 0.3s ease;
+}
+
+.audio-btn:hover {
+  background: rgba(201, 169, 110, 0.2);
+  border-color: #C9A96E;
+}
+
+/* ─── Timeline ─── */
+.timeline-line {
+  background: linear-gradient(to bottom, transparent, #C9A96E, #E8C4B8, #C9A96E, transparent);
+}
+
+/* ─── Scratch canvas (Fixing Centering issue) ─── */
+.scratch-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23C9A96E' opacity='0.7'/%3E%3C/svg%3E") 16 16, crosshair;
+}
+
+/* ─── RSVP Modal backdrop ─── */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  background: rgba(61, 53, 48, 0.5);
+}
+
+/* ─── Confetti canvas ─── */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Color swatch hover ─── */
+.swatch {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* ─── Carousel ─── */
+.carousel-img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+/* ─── Form inputs ─── */
+.form-input {
+  background: rgba(250, 247, 242, 0.8);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  color: #3D3530;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #C9A96E;
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+}
+
+.form-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8B7D74;
+  margin-bottom: 0.375rem;
+  display: block;
+}
+
+/* ─── Button ─── */
+.btn-gold {
+  background: linear-gradient(135deg, #C9A96E, #E8D5A3, #C9A96E);
+  background-size: 200% auto;
+  color: #3D3530;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.875rem 2.5rem;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  transition: background-position 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 20px rgba(201, 169, 110, 0.35);
+}
+
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 8px 32px rgba(201, 169, 110, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #C9A96E;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  border-radius: 40px;
+  border: 1px solid #C9A96E;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(201, 169, 110, 0.1);
+  box-shadow: 0 4px 16px rgba(201, 169, 110, 0.2);
+}
+
+/* ─── Floating RSVP button ─── */
+.rsvp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(201, 169, 110, 0.5);
+  animation: pulse-gold 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-gold {
+
+  0%,
+  100% {
+    box-shadow: 0 8px 32px rgba(201, 169, 110, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 8px 48px rgba(201, 169, 110, 0.8), 0 0 0 8px rgba(201, 169, 110, 0.1);
+  }
+}
+
+/* ─── Decorative elements ─── */
+.petal {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #E8C4B8, #C9897A);
+  border-radius: 50% 0;
+  opacity: 0.4;
+  animation: float-petal 6s ease-in-out infinite;
+}
+
+@keyframes float-petal {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(180deg);
+  }
+}
+
+/* ─── Scroll indicator ─── */
+@keyframes bounce-down {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.bounce-down {
+  animation: bounce-down 1.6s ease-in-out infinite;
+}
+
+/* ─── Section fade-in (for non-motion users) ─── */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Perfect Global Alignment & Spacing Fix ─── */
+
+/* 1. Sections උඩින් සහ යටින් ලස්සනට Space (Gap) තබා ගැනීම */
+section {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-top: 3rem !important;
+  /* py-20 වලට සමාන Space එකක් */
+  padding-bottom: 3rem !important;
+  overflow: visible !important;
+}
+
+/* 2. Section ඇතුළේ තියෙන Direct Containers මැදට ගෙන ඒම */
+section>div {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 3. Elements එක උඩ එක ඇලීම වැළැක්වීමට Layout Containers වලට Space දීම */
+.max-w-sm,
+.max-w-md,
+.max-w-lg,
+.max-w-xl,
+.max-w-2xl,
+.max-w-3xl,
+.max-w-4xl,
+.max-w-5xl {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 4. Text & Heading Spacing Fix */
+.font-script {
+  font-family: 'Great Vibes', cursive;
+  line-height: 1.4 !important;
+  padding-top: 0.2em !important;
+  padding-bottom: 0.2em !important;
+  display: inline-block !important;
+}
